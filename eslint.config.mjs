@@ -1,11 +1,27 @@
-import { defineConfig } from "eslint/config";
-import nextPlugin from "@next/eslint-plugin-next";
+import { dirname } from "path";
+import { fileURLToPath } from "url";
+import { FlatCompat } from "@eslint/eslintrc";
 
-export default defineConfig({
-  root: true,
-  plugins: {
-    next: nextPlugin.default || nextPlugin,
-  },
-  extends: ["plugin:next/recommended", "plugin:next/core-web-vitals"],
-  ignorePatterns: [".next/**", "out/**", "build/**", "next-env.d.ts"],
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+const compat = new FlatCompat({
+  baseDirectory: __dirname,
 });
+
+const eslintConfig = [
+  ...compat.extends("next/core-web-vitals", "next/typescript"),
+  {
+    ignores: [
+      "node_modules/**",
+      ".next/**",
+      "out/**",
+      ".open-next/**",
+      ".wrangler/**",
+      "build/**",
+      "next-env.d.ts",
+    ],
+  },
+];
+
+export default eslintConfig;

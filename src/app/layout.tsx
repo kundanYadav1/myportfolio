@@ -1,30 +1,20 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Fraunces, Manrope } from "next/font/google";
+import { SITE_URL } from "@/lib/api";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], weight: ["500", "700"], display: "swap" });
+const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], weight: ["600"], display: "swap" });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const siteUrl = "https://kundanprasadyadav.com.np";
+const title = "Kundan Prasad Yadav | MERN Stack Developer in Kathmandu, Nepal";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   applicationName: "Kundan Prasad Yadav Portfolio",
   category: "technology",
   title: {
-    default: "Kundan| A MERN Stack Developer in Kathmandu, Nepal",
+    default: title,
     template: "%s | Kundan Prasad Yadav",
-  },
-  icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/icon.svg" }],
   },
   description:
     "Kundan is a B.Tech Computer Engineering graduate from NIMS University Jaipur, a MERN Stack developer, and a freelance developer in Kathmandu, Nepal.",
@@ -38,25 +28,16 @@ export const metadata: Metadata = {
     "Full Stack Developer Nepal",
     "Computer Engineering Graduate",
   ],
-  alternates: {
-    canonical: "/",
-  },
+  alternates: { canonical: "/" },
   authors: [{ name: "Kundan Prasad Yadav" }],
   creator: "Kundan Prasad Yadav",
   publisher: "Kundan Prasad Yadav",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-    },
-  },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
   openGraph: {
-    title: "Kundan| A MERN Stack Developer in Kathmandu, Nepal",
+    title,
     description:
       "B.Tech Computer Engineering graduate from NIMS University Jaipur, building modern web apps and freelance solutions in Kathmandu, Nepal.",
-    url: siteUrl,
+    url: SITE_URL,
     siteName: "Kundan Prasad Yadav",
     locale: "en_US",
     type: "website",
@@ -71,29 +52,27 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kundan| A MERN Stack Developer in Kathmandu, Nepal",
-    description:
-      "MERN Stack developer and freelance web developer based in Kathmandu, Nepal.",
+    title,
+    description: "MERN Stack developer and freelance web developer based in Kathmandu, Nepal.",
     creator: "@kundanprasad",
     images: ["/og-image.svg"],
   },
   other: {
-    "theme-color": "#020617",
     "msvalidate.01": "6B5176165543C9FDD35835E961986347",
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f3ec" },
+    { media: "(prefers-color-scheme: dark)", color: "#121815" },
+  ],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${manrope.variable} ${fraunces.variable}`}>
+      <body className="min-h-screen font-sans antialiased">{children}</body>
     </html>
   );
 }
