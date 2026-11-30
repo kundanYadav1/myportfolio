@@ -40,3 +40,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# opennext / cloudflare build output
+/.open-next/
+/.wrangler/
+/out.html
