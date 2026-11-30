@@ -1,0 +1,67 @@
+import { initials } from "@/lib/format";
+
+const linkClass =
+  "inline-flex min-h-12 items-center rounded-md px-3 text-sm font-bold text-ink-muted transition-colors hover:text-ink";
+
+export default function Navbar({
+  name,
+  blogUrl,
+  hasSkills,
+  hasFaq,
+}: {
+  name: string;
+  blogUrl: string | null;
+  hasSkills: boolean;
+  hasFaq: boolean;
+}) {
+  const links = [
+    { href: "#projects", label: "Projects" },
+    ...(hasSkills ? [{ href: "#skills", label: "Skills" }] : []),
+    { href: "#experience", label: "Background" },
+    ...(hasFaq ? [{ href: "#faq", label: "Questions" }] : []),
+  ];
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-line bg-surface-100/90 backdrop-blur">
+      <nav aria-label="Main" className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5">
+        <a
+          href="#top"
+          className="flex min-h-12 items-center gap-3 font-bold tracking-tight"
+          aria-label={`${name}, back to top`}
+        >
+          <span
+            aria-hidden
+            className="grid size-8 place-items-center rounded-sm bg-brand text-sm font-bold text-on-brand"
+          >
+            {initials(name).slice(0, 1)}
+          </span>
+          <span className="hidden sm:inline">{name}</span>
+        </a>
+        <ul className="flex items-center gap-1">
+          {links.map((l) => (
+            <li key={l.href} className="hidden md:block">
+              <a href={l.href} className={linkClass}>
+                {l.label}
+              </a>
+            </li>
+          ))}
+          {blogUrl && (
+            <li className="hidden md:block">
+              <a href={blogUrl} className={linkClass}>
+                Blog
+              </a>
+            </li>
+          )}
+          <li>
+            <a
+              href="#contact"
+              className="inline-flex min-h-12 items-center rounded-md bg-brand px-5 text-sm font-bold text-on-brand transition-opacity hover:opacity-90"
+            >
+              Contact
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+  );
+}
