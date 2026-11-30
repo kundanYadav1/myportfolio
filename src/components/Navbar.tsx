@@ -1,4 +1,4 @@
-import { initials } from "@/lib/format";
+import Image from "next/image";
 
 const linkClass =
   "inline-flex min-h-12 items-center rounded-md px-3 text-sm font-bold text-ink-muted transition-colors hover:text-ink";
@@ -29,12 +29,7 @@ export default function Navbar({
           className="flex min-h-12 items-center gap-3 font-bold tracking-tight"
           aria-label={`${name}, back to top`}
         >
-          <span
-            aria-hidden
-            className="grid size-8 place-items-center rounded-sm bg-brand text-sm font-bold text-on-brand"
-          >
-            {initials(name).slice(0, 1)}
-          </span>
+          <Image src="/kosh-icon.svg" alt="" width={48} height={48} unoptimized priority className="size-12" />
           <span className="hidden sm:inline">{name}</span>
         </a>
         <ul className="flex items-center gap-1">
