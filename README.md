@@ -27,7 +27,8 @@ Response shapes are in `src/types/content.ts`.
 
 Tokens (light and dark) live in `src/app/globals.css` and use the Kosh names: `surface-*`, `ink`, `ink-muted`,
 `brand`, `brand-tint`, `accent`, `line`. Fonts: Fraunces for the hero heading, Manrope for everything else.
-Favicon: `src/app/icon.svg`.
+Logo: the Kosh mark, unchanged from the design system (`src/app/icon.svg` favicon, `src/app/apple-icon.png`,
+`public/kosh-icon.svg` in the navbar and footer). Social preview: `public/og-image.png`.
 
 ## Develop
 

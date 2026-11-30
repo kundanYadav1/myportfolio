@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ProfileSettings } from "@/types/content";
 
 const rowLink = "inline-flex min-h-12 items-center font-bold text-brand underline-offset-4 hover:underline";
@@ -47,9 +48,12 @@ export default function Footer({ profile }: { profile: ProfileSettings }) {
           ))}
         </dl>
 
-        <p className="mt-12 text-sm text-ink-muted">
-          © {new Date().getFullYear()} {profile.name}
-        </p>
+        <div className="mt-12 flex items-center gap-4 text-sm text-ink-muted">
+          <Image src="/kosh-icon.svg" alt="" width={48} height={48} unoptimized className="size-12" />
+          <p>
+            © {new Date().getFullYear()} {profile.name}
+          </p>
+        </div>
       </div>
     </footer>
   );
