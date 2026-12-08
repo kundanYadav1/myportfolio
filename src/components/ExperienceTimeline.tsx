@@ -24,7 +24,7 @@ export default function ExperienceTimeline({ items }: { items: Experience[] }) {
             <h3 className="mt-1 text-[1.0625rem] font-bold leading-6">
               {e.title} <span className="font-medium text-ink-muted">· {e.organization}</span>
             </h3>
-            <p className="mt-2 max-w-2xl leading-7 text-ink-muted">{e.details}</p>
+            <p className="mt-2 max-w-2xl whitespace-pre-line leading-7 text-ink-muted">{e.details}</p>
           </li>
         ))}
       </ol>

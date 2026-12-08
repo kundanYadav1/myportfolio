@@ -9,6 +9,9 @@ import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
 import { BLOG_URL, SITE_URL, getExperience, getLatestPosts, getProfile, getProjects } from "@/lib/api";
 
+// Render on every request so changes made in admin show up without a rebuild.
+export const dynamic = "force-dynamic";
+
 export default async function Home() {
   const [profile, projects, experience, posts] = await Promise.all([
     getProfile(),

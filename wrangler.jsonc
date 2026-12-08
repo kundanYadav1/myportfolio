@@ -9,5 +9,9 @@
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
+  },
+  // Read at request time. A public URL, so it is safe to commit.
+  "vars": {
+    "API_URL": "https://api.kundanprasadyadav.com.np"
   }
 }
