@@ -1,6 +1,6 @@
-// Content access at build time. With API_URL set (e.g. https://api.kundanprasadyadav.com.np),
-// content is fetched from the backend; otherwise, or when a request fails, the built-in content
-// in src/data/sample.ts is used so the site always builds.
+// Content access at request time. With API_URL set (e.g. https://api.kundanprasadyadav.com.np),
+// content is fetched from the backend on every visit; otherwise, or when a request fails, the
+// built-in content in src/data/sample.ts is used so the page always renders.
 import * as sample from "@/data/sample";
 import type {
   BlogListResponse,
@@ -23,7 +23,7 @@ export const BLOG_URL = (
 async function get<T>(path: string, fallback: T): Promise<T> {
   if (!API_URL) return fallback;
   try {
-    const res = await fetch(`${API_URL}${path}`, { cache: "force-cache" });
+    const res = await fetch(`${API_URL}${path}`, { cache: "no-store" });
     if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
     return (await res.json()) as T;
   } catch (err) {
@@ -41,11 +41,15 @@ export async function getProfile(): Promise<ProfileSettings> {
   return { ...sample.profile, ...fromApi };
 }
 
-export const getProjects = async () =>
-  byOrder(await get<Project[]>("/api/projects", sample.projects));
+// An empty list also falls back, so a section never goes blank before content is added in admin.
+async function getList<T extends { order: number }>(path: string, fallback: T[]) {
+  const items = await get<T[]>(path, fallback);
+  return byOrder(items.length > 0 ? items : fallback);
+}
 
-export const getExperience = async () =>
-  byOrder(await get<Experience[]>("/api/experience", sample.experience));
+export const getProjects = () => getList<Project>("/api/projects", sample.projects);
+
+export const getExperience = () => getList<Experience>("/api/experience", sample.experience);
 
 export async function getLatestPosts(limit = 3): Promise<BlogPostSummary[]> {
   const data = await get<BlogListResponse>(`/api/blogs?page=1&limit=${limit}`, {
