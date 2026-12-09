@@ -88,18 +88,8 @@ export const projects: Project[] = [
   },
 ];
 
-export const experience: Experience[] = [
-  {
-    id: "btech-cse",
-    title: "B.Tech, Computer Engineering",
-    organization: "NIMS University Jaipur",
-    startDate: "2021-01-01T00:00:00Z",
-    endDate: "2025-12-31T00:00:00Z",
-    details:
-      "Graduated in Computer Engineering, then moved into MERN Stack development and freelance work in Kathmandu.",
-    order: 1,
-  },
-];
+// Empty on purpose: add real entries in admin. Education lives in its own section there.
+export const experience: Experience[] = [];
 
 // Empty on purpose: the blog section stays hidden until the API returns real posts.
 export const latestPosts: BlogPostSummary[] = [];

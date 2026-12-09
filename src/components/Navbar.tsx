@@ -7,17 +7,20 @@ export default function Navbar({
   name,
   blogUrl,
   hasSkills,
+  hasAchievements,
   hasFaq,
 }: {
   name: string;
   blogUrl: string | null;
   hasSkills: boolean;
+  hasAchievements: boolean;
   hasFaq: boolean;
 }) {
   const links = [
     { href: "#projects", label: "Projects" },
     ...(hasSkills ? [{ href: "#skills", label: "Skills" }] : []),
     { href: "#experience", label: "Background" },
+    ...(hasAchievements ? [{ href: "#achievements", label: "Achievements" }] : []),
     ...(hasFaq ? [{ href: "#faq", label: "Questions" }] : []),
   ];
 

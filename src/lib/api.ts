@@ -4,7 +4,9 @@
 import * as sample from "@/data/sample";
 import type {
   BlogListResponse,
+  Achievement,
   BlogPostSummary,
+  Education,
   Experience,
   ProfileSettings,
   Project,
@@ -50,6 +52,14 @@ async function getList<T extends { order: number }>(path: string, fallback: T[])
 export const getProjects = () => getList<Project>("/api/projects", sample.projects);
 
 export const getExperience = () => getList<Experience>("/api/experience", sample.experience);
+
+// Empty fallbacks: these sections stay hidden until the API has entries.
+export const getEducation = () => getList<Education>("/api/education", []);
+
+export async function getAchievements(): Promise<Achievement[]> {
+  const items = await get<Achievement[]>("/api/achievements", []);
+  return [...items].sort((a, b) => a.order - b.order);
+}
 
 export async function getLatestPosts(limit = 3): Promise<BlogPostSummary[]> {
   const data = await get<BlogListResponse>(`/api/blogs?page=1&limit=${limit}`, {

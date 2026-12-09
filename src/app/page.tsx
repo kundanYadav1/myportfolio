@@ -1,4 +1,5 @@
 import BlogPreview from "@/components/BlogPreview";
+import Achievements from "@/components/Achievements";
 import ExperienceTimeline from "@/components/ExperienceTimeline";
 import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
@@ -7,16 +8,27 @@ import JsonLd from "@/components/JsonLd";
 import Navbar from "@/components/Navbar";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
-import { BLOG_URL, SITE_URL, getExperience, getLatestPosts, getProfile, getProjects } from "@/lib/api";
+import {
+  BLOG_URL,
+  SITE_URL,
+  getAchievements,
+  getEducation,
+  getExperience,
+  getLatestPosts,
+  getProfile,
+  getProjects,
+} from "@/lib/api";
 
 // Render on every request so changes made in admin show up without a rebuild.
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const [profile, projects, experience, posts] = await Promise.all([
+  const [profile, projects, experience, education, achievements, posts] = await Promise.all([
     getProfile(),
     getProjects(),
     getExperience(),
+    getEducation(),
+    getAchievements(),
     getLatestPosts(3),
   ]);
 
@@ -33,13 +45,15 @@ export default async function Home() {
         name={profile.name}
         blogUrl={posts.length > 0 ? BLOG_URL : null}
         hasSkills={Boolean(profile.skills?.length)}
+        hasAchievements={achievements.length > 0}
         hasFaq={Boolean(profile.faq?.length)}
       />
       <main id="main" className="mx-auto max-w-5xl px-5">
         <Hero profile={profile} />
         <Projects projects={projects} />
         {profile.skills && profile.skills.length > 0 && <Skills skills={profile.skills} />}
-        <ExperienceTimeline items={experience} />
+        <ExperienceTimeline experience={experience} education={education} />
+        <Achievements items={achievements} />
         <BlogPreview posts={posts} blogUrl={BLOG_URL} />
         {profile.faq && profile.faq.length > 0 && <Faq items={profile.faq} />}
       </main>

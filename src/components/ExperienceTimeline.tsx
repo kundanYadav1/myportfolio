@@ -2,7 +2,20 @@ import type { Experience } from "@/types/content";
 import { formatYear } from "@/lib/format";
 import Section from "./Section";
 
-export default function ExperienceTimeline({ items }: { items: Experience[] }) {
+type Kind = "experience" | "education";
+
+// One timeline: work and study entries merged, newest start date first.
+export default function ExperienceTimeline({
+  experience,
+  education,
+}: {
+  experience: Experience[];
+  education: Experience[];
+}) {
+  const items: (Experience & { kind: Kind })[] = [
+    ...experience.map((e) => ({ ...e, kind: "experience" as const })),
+    ...education.map((e) => ({ ...e, kind: "education" as const })),
+  ].sort((a, b) => Date.parse(b.startDate) - Date.parse(a.startDate));
   if (items.length === 0) return null;
 
   return (
@@ -20,6 +33,9 @@ export default function ExperienceTimeline({ items }: { items: Experience[] }) {
               <time dateTime={e.startDate}>{formatYear(e.startDate)}</time>
               {" – "}
               {e.endDate ? <time dateTime={e.endDate}>{formatYear(e.endDate)}</time> : "Present"}
+              {e.kind === "education" && (
+                <span className="ml-3 rounded-sm bg-brand-tint px-2 py-0.5 text-brand">Education</span>
+              )}
             </p>
             <h3 className="mt-1 text-[1.0625rem] font-bold leading-6">
               {e.title} <span className="font-medium text-ink-muted">· {e.organization}</span>

@@ -26,6 +26,7 @@ export interface Project {
   description: string;
   imageURL: string | null;
   link: string | null;
+  apkURL?: string | null;
   techStack: string[];
   order: number;
 }
@@ -37,6 +38,19 @@ export interface Experience {
   startDate: string;
   endDate: string | null; // null = present
   details: string;
+  order: number;
+}
+
+export type Education = Experience;
+
+export interface Achievement {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string;
+  description: string;
+  link: string | null;
+  imageURL: string | null;
   order: number;
 }
 
