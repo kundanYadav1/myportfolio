@@ -47,6 +47,21 @@ export default function Projects({ projects }: { projects: Project[] }) {
                   ))}
                 </ul>
               )}
+              {p.apkURL && (
+                // relative z-10 keeps the button clickable above the card-wide stretched link.
+                <a
+                  href={p.apkURL}
+                  download
+                  rel="noopener noreferrer"
+                  className="relative z-10 mt-5 inline-flex min-h-12 w-fit items-center gap-2 rounded-md bg-brand px-5 text-sm font-bold text-on-brand transition-opacity hover:opacity-90"
+                >
+                  <svg aria-hidden viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M10 3v10m0 0-4-4m4 4 4-4M4 17h12" />
+                  </svg>
+                  Download APK
+                  <span className="sr-only"> for {p.title}</span>
+                </a>
+              )}
             </div>
           </li>
         ))}
