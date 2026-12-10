@@ -45,11 +45,29 @@ export default function TimelineScroll({
     };
 
     update();
+    // At either end of the panel, hand the wheel over to the page so the visitor
+    // never has to move the mouse off the panel to keep scrolling.
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || e.deltaY === 0) return;
+      const { scrollTop, scrollHeight, clientHeight } = scroller;
+      if (scrollHeight - clientHeight <= 1) return;
+      const atEnd = scrollTop + clientHeight >= scrollHeight - 1;
+      const atStart = scrollTop <= 0;
+      if ((e.deltaY > 0 && atEnd) || (e.deltaY < 0 && atStart)) {
+        const unit =
+          e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1;
+        e.preventDefault();
+        window.scrollBy(0, e.deltaY * unit);
+      }
+    };
+
+    scroller.addEventListener("wheel", onWheel, { passive: false });
     scroller.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     return () => {
       if (frame) cancelAnimationFrame(frame);
+      scroller.removeEventListener("wheel", onWheel);
       scroller.removeEventListener("scroll", schedule);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
@@ -62,7 +80,7 @@ export default function TimelineScroll({
       role="region"
       aria-label="Experience and education timeline, scrollable"
       tabIndex={0}
-      className="metal-scroll max-h-[min(70vh,34rem)] overflow-y-auto overscroll-contain pr-3"
+      className="metal-scroll max-h-[min(70vh,34rem)] overflow-y-auto pr-3"
     >
       <div className="relative ml-2">
         <span
