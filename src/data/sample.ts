@@ -72,8 +72,8 @@ export const projects: Project[] = [
     description:
       "A modern movie discovery experience with a polished UI, trending lists, and smooth browsing for film lovers.",
     imageURL: "/project-movie-book.svg",
-    link: "https://github.com/kundanYadav1/movie-book",
-    techStack: [],
+    link: "https://movie.kundanprasadyadav.com.np",
+    techStack: ["React", "The Movie Database API", "Tailwind CSS"],
     order: 2,
   },
   {
@@ -81,9 +81,9 @@ export const projects: Project[] = [
     title: "3D Portfolio",
     description:
       "An interactive personal portfolio concept with immersive visuals and a futuristic feel to present work creatively.",
-    imageURL: "/project-3d-portfolio.svg",
-    link: "https://github.com/kundanYadav1/3d-portfolio",
-    techStack: [],
+    imageURL: "/project-3d.gif",
+    link: "https://3-d-portfolio-six-black-12.vercel.app/",
+    techStack: ["React", "Three.js", "Tailwind CSS"],
     order: 3,
   },
 ];
