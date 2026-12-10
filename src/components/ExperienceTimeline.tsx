@@ -25,7 +25,7 @@ export default function ExperienceTimeline({
           <li key={e.id} className="relative pb-10 pl-8 last:pb-0">
             <span
               aria-hidden
-              className={`absolute -left-[7px] top-1.5 size-3.5 rounded-full ring-4 ring-surface-100 ${
+              className={`absolute-left-[7px] top-1.5 size-3.5 rounded-full ring-4 ring-surface-100 ${
                 e.endDate ? "bg-line-strong" : "bg-brand"
               }`}
             />

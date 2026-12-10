@@ -7,7 +7,7 @@ import "./globals.css";
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], weight: ["500", "700"], display: "swap" });
 const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], weight: ["600"], display: "swap" });
 
-const title = "Kundan Prasad Yadav | MERN Stack Developer in Kathmandu, Nepal";
+const title = "Kundan Prasad Yadav | Full Stack Developer based in Kathmandu, Nepal";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s | Kundan Prasad Yadav",
   },
   description:
-    "Kundan is a B.Tech Computer Engineering graduate from NIMS University Jaipur, a MERN Stack developer, and a freelance developer in Kathmandu, Nepal.",
+    "Kundan is a B.Tech Computer Engineering graduate from NIMS University Jaipur, a Full Stack developer, and a freelance developer in Kathmandu, Nepal.",
   keywords: [
     "Kundan Prasad Yadav",
     "MERN Stack Developer",
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "Freelance Developer Nepal",
     "Next.js Developer",
     "React Developer",
+    "React Native Developer",
     "Full Stack Developer Nepal",
     "Computer Engineering Graduate",
   ],
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: {
     title,
     description:
-      "B.Tech Computer Engineering graduate from NIMS University Jaipur, building modern web apps and freelance solutions in Kathmandu, Nepal.",
+      "B.Tech Computer Engineering graduate from NIMS University Jaipur, building modern web/android/ios apps and freelance solutions in Kathmandu, Nepal.",
     url: SITE_URL,
     siteName: "Kundan Prasad Yadav",
     locale: "en_US",
