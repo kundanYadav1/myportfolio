@@ -10,6 +10,7 @@ import type {
   Experience,
   ProfileSettings,
   Project,
+  TutorialSummary,
 } from "@/types/content";
 
 const API_URL = process.env.API_URL?.replace(/\/$/, "");
@@ -71,3 +72,6 @@ export async function getLatestPosts(limit = 3): Promise<BlogPostSummary[]> {
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
     .slice(0, limit);
 }
+
+// No built-in fallback: the section stays hidden until the API has lessons.
+export const getPopularTutorials = (limit = 3) => get<TutorialSummary[]>(`/api/tutorials/popular?limit=${limit}`, []);

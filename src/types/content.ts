@@ -68,3 +68,12 @@ export interface BlogListResponse {
   page: number;
   totalPages: number;
 }
+
+/** Item shape of GET /api/tutorials/popular */
+export interface TutorialSummary {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  subject: { name: string; slug: string };
+}
