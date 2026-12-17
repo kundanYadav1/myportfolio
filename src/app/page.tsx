@@ -8,6 +8,7 @@ import JsonLd from "@/components/JsonLd";
 import Navbar from "@/components/Navbar";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
+import TutorialPreview from "@/components/TutorialPreview";
 import {
   BLOG_URL,
   SITE_URL,
@@ -15,6 +16,7 @@ import {
   getEducation,
   getExperience,
   getLatestPosts,
+  getPopularTutorials,
   getProfile,
   getProjects,
 } from "@/lib/api";
@@ -23,13 +25,14 @@ import {
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const [profile, projects, experience, education, achievements, posts] = await Promise.all([
+  const [profile, projects, experience, education, achievements, posts, lessons] = await Promise.all([
     getProfile(),
     getProjects(),
     getExperience(),
     getEducation(),
     getAchievements(),
     getLatestPosts(3),
+    getPopularTutorials(3),
   ]);
 
   return (
@@ -44,6 +47,7 @@ export default async function Home() {
       <Navbar
         name={profile.name}
         blogUrl={posts.length > 0 ? BLOG_URL : null}
+        tutorialUrl={`${BLOG_URL}/tutorials/`}
         hasSkills={Boolean(profile.skills?.length)}
         hasAchievements={achievements.length > 0}
         hasFaq={Boolean(profile.faq?.length)}
@@ -54,6 +58,7 @@ export default async function Home() {
         {profile.skills && profile.skills.length > 0 && <Skills skills={profile.skills} />}
         <ExperienceTimeline experience={experience} education={education} />
         <Achievements items={achievements} />
+        <TutorialPreview lessons={lessons} blogUrl={BLOG_URL} />
         <BlogPreview posts={posts} blogUrl={BLOG_URL} />
         {profile.faq && profile.faq.length > 0 && <Faq items={profile.faq} />}
       </main>

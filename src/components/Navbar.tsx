@@ -6,12 +6,14 @@ const linkClass =
 export default function Navbar({
   name,
   blogUrl,
+  tutorialUrl,
   hasSkills,
   hasAchievements,
   hasFaq,
 }: {
   name: string;
   blogUrl: string | null;
+  tutorialUrl: string;
   hasSkills: boolean;
   hasAchievements: boolean;
   hasFaq: boolean;
@@ -50,6 +52,12 @@ export default function Navbar({
               </a>
             </li>
           )}
+          {/* Shown on phones too, unlike the in-page links. */}
+          <li>
+            <a href={tutorialUrl} className={linkClass}>
+              Tutorial
+            </a>
+          </li>
           <li>
             <a
               href="#contact"
